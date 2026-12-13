@@ -139,8 +139,8 @@ footer{background:#28113f;color:#eee5f7;padding:28px 0}.footer-row{display:flex;
     </div>
     <div class="intro-video-wrap">
       <video controls autoplay muted playsinline preload="auto"
-        poster="hotkek_online_assets/adebayo-introduction-poster.jpg">
-        <source src="hotkek_online_assets/adebayo-introduction.mp4" type="video/mp4">
+        poster="adebayo-introduction-poster.jpg">
+        <source src="adebayo-introduction.mp4" type="video/mp4">
         Your browser does not support HTML video.
       </video>
     </div>
@@ -260,6 +260,20 @@ navLinks.querySelectorAll("a").forEach(l=>{l.addEventListener("click",()=>{navLi
 document.querySelectorAll("[data-course]").forEach(link=>{link.addEventListener("click",()=>{const s=link.dataset.course;const c=document.getElementById("course");c.value=s.includes("Quick")?"Quick Class":"Full Course"})});
 document.getElementById("contactForm").addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(e.target);const name=fd.get("name");const email=fd.get("email");const course=fd.get("course");const message=fd.get("message")||"";const subject=encodeURIComponent("Hotkek_ Online Enquiry from "+name+" - "+course);const body=encodeURIComponent("Name: "+name+"\nEmail: "+email+"\nInterest: "+course+"\nWhatsApp: 08112168294\n\nMessage:\n"+message+"\n\n---\nHotkek_ Online - EdTech Web Developer and Educator\nOwner of Hotkek_ Lessons & Hotkek_ Wears (CAC Since 2021)\nGitHub: hotkek-online | LinkedIn: Adebayo Afeez | X: hotkek_online_ | CV: Adebayo_Afeez_Ademola_CV_Updated.pdf");window.location.href="mailto:adebayoafeez0@gmail.com?subject="+subject+"&body="+body});
 document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+
+<script>
+(() => {
+  const video = document.querySelector('#intro-video video');
+  if (!video) return;
+  video.muted = true; video.defaultMuted = true; video.playsInline = true;
+  const tryPlay = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
+  if (video.readyState >= 2) tryPlay(); else video.addEventListener('canplay', tryPlay, {once:true});
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) tryPlay(); }, {threshold:0.15});
+    observer.observe(video);
+  }
+})();
 </script>
 </body>
 </html>
